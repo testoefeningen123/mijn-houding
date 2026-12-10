@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn Houding – 8 weken</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f4;color:#24332d;font-family:Arial,sans-serif}
+header{background:#244b3b;color:white;padding:28px 20px}
+header h1{margin:0 0 8px;font-size:27px}
+main{max-width:760px;margin:22px auto;padding:0 15px}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 9px #0000000c}
+.progress{height:12px;background:#e5ebe7;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#32865b;transition:.2s}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{border:0;border-radius:9px;padding:11px;background:#e8eee9;color:#244b3b;font-weight:bold;cursor:pointer}
+button.active{background:#286747;color:white}
+button.primary{background:#286747;color:white}
+button:focus,input:focus,textarea:focus{outline:2px solid #65a780}
+.session{border:1px solid #e3e9e5;border-radius:10px;padding:14px;margin:12px 0}
+.session h3{margin:0 0 10px}
+.exercise{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0ee}
+.exercise:last-child{border:0}
+.exercise label{flex:1}
+.exercise input{width:21px;height:21px;accent-color:#286747}
+small{color:#718078}
+textarea{width:100%;padding:10px;border:1px solid #d5ded8;border-radius:8px;min-height:65px;font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+h2{font-size:20px}
+.stat{font-size:26px;font-weight:bold;color:#286747}
+footer{text-align:center;padding:25px;color:#718078;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Mijn Houding</h1>
+8 weken nek-, bovenrug- en houdingstraining
+</header>
+<main>
+<div class="card">
+<h2>Mijn voortgang</h2>
+<div class="stat" id="percent">0%</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="count">0 van 32 trainingen afgerond</p>
+</div>
+
+<div class="card">
+<h2>Kies je trainingsweek</h2>
+<div class="weeks" id="weeks"></div>
+</div>
+
+<div class="card">
+<h2 id="weekTitle">Week 1</h2>
+<p id="weekInfo"><small>Vier trainingen per week</small></p>
+<div id="sessions"></div>
+</div>
+
+<div class="card">
+<h2>Mijn weeknotities</h2>
+<textarea id="notes" placeholder="Hoe voelde mijn nek en bovenrug deze week?"></textarea>
+</div>
+
+<div class="card">
+<h2>Gegevens bewaren</h2>
+<div class="actions">
+<button class="primary" onclick="exportData()">Download back-up</button>
+<button onclick="document.getElementById('restore').click()">Back-up terugzetten</button>
+<button onclick="window.print()">Afdrukken / PDF</button>
+<input hidden type="file" id="restore" accept=".json">
+</div>
+<p><small>Je voortgang wordt automatisch in deze browser opgeslagen. Maak af en toe een back-up.</small></p>
+</div>
+</main>
+<footer>Mijn Houding · Persoonlijk trainingsprogramma</footer>
+
+<script>
+const days=["Maandag A","Dinsdag B","Donderdag A","Zaterdag B"];
+const names=[
+["Chin tucks","Nekdruk achterwaarts","Roeien met elastiek"],
+["Band pull-aparts","Prone cobra","Thoracale extensie"]
+];
+const instructions=[
+[
+["Kin horizontaal naar achteren trekken. 5 seconden vasthouden.","2 × 8"],
+["Handen tegen achterhoofd. Voorzichtig achterwaarts drukken zonder beweging.","2 × 5 sec"],
+["Elastiek naar je toe trekken. Schouderbladen rustig samenbrengen.","2 × 12"]
+],
+[
+["Elastiek horizontaal uit elkaar trekken.","2 × 10"],
+["Op je buik liggen. Borst en handen licht optillen.","2 × 8"],
+["Bovenrug voorzichtig strekken over een foamroller of stoelleuning.","2 × 8"]
+]];
+const plans=[
+[["2 × 8","2 × 5 sec","2 × 12"],["2 × 10","2 × 8","2 × 8"]],
+[["2 × 10","2 × 5 sec","2 × 12"],["2 × 12","2 × 10","2 × 10"]],
+[["2 × 12","2 × 6 sec","3 × 12"],["2 × 15","2 × 10","2 × 10"]],
+[["2 × 12","2 × 8 sec","3 × 15"],["3 × 12","2 × 12","2 × 10"]],
+[["3 × 10","3 × 6 sec","3 × 15"],["3 × 15","3 × 10","2 × 12"]],
+[["3 × 12","3 × 8 sec","3 × 15"],["3 × 15","3 × 12","2 × 12"]],
+[["3 × 12","3 × 8 sec","3 × 15"],["3 × 15","3 × 12","2 × 12"]],
+[["3 × 15","3 × 10 sec","3 × 15"],["3 × 15","3 × 15","2 × 12"]]
+];
+let data=JSON.parse(localStorage.getItem("houding")||'{"done":{},"notes":{},"week":1}');
+let week=data.week||1;
+function save(){
+localStorage.setItem("houding",JSON.stringify(data));
+update();
+}
+function update(){
+let total=Object.values(data.done).filter(Boolean).length;
+document.getElementById("percent").textContent=Math.round(total/32*100)+"%";
+document.getElementById("bar").style.width=(total/32*100)+"%";
+document.getElementById("count").textContent=total+" van 32 trainingen afgerond";
+}
+function render(){
+document.getElementById("weeks").innerHTML=Array.from({length:8},(_,i)=>
+`<button class="${week===i+1?'active':''}" onclick="week=${i+1};render()">Week ${i+1}</button>`).join("");
+document.getElementById("weekTitle").textContent="Week "+week;
+document.getElementById("weekInfo").innerHTML="<small>4 trainingsmomenten · Rust op woensdag, vrijdag en zondag</small>";
+document.getElementById("notes").value=data.notes[week]||"";
+document.getElementById("sessions").innerHTML=days.map((day,d)=>{
+let type=d%2;
+let id=(week-1)*4+d;
+return `<div class="session">
+<h3>${day}</h3>
+<small>Training ${type===0?"A – Nek en stabiliteit":"B – Bovenrug en schouders"}</small>
+${names[type].map((n,j)=>{
+let key=id+"-"+j;
+return `<div class="exercise">
+<label><b>${n}</b><br><small>${instructions[type][j][0]}</small><br><small><b>${plans[week-1][type][j]}</b></small></label>
+<input type="checkbox" ${data.done[key]?"checked":""} onchange="data.done['${key}']=this.checked;save()">
+</div>`;
+}).join("")}
+<label><small>Training afgerond</small>
+<input type="checkbox" ${data.done["session"+id]?"checked":""} onchange="data.done['session${id}']=this.checked;save()">
+</label>
+</div>`;
+}).join("");
+document.getElementById("notes").oninput=e=>{
+data.notes[week]=e.target.value;
+localStorage.setItem("houding",JSON.stringify(data));
+};
+update();
+}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="mijn-houding-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+}
+document.getElementById("restore").onchange=async e=>{
+try{
+let imported=JSON.parse(await e.target.files[0].text());
+if(!imported.done||!imported.notes)throw Error();
+data=imported;week=data.week||1;save();render();
+}catch(err){alert("Dit back-upbestand is niet geldig.");}
+};
+render();
+</script>
+</body>
+</html>
