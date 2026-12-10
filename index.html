@@ -7,158 +7,329 @@
 <title>Mijn Houding – 8 weken</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f5f4;color:#24332d;font-family:Arial,sans-serif}
-header{background:#244b3b;color:white;padding:28px 20px}
+body{
+ margin:0;background:#f3f5f4;color:#24332d;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#244b3b;color:white;padding:28px 20px
+}
 header h1{margin:0 0 8px;font-size:27px}
 main{max-width:760px;margin:22px auto;padding:0 15px}
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:15px;box-shadow:0 2px 9px #0000000c}
-.progress{height:12px;background:#e5ebe7;border-radius:20px;overflow:hidden}
-.bar{height:100%;width:0;background:#32865b;transition:.2s}
-.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-button{border:0;border-radius:9px;padding:11px;background:#e8eee9;color:#244b3b;font-weight:bold;cursor:pointer}
-button.active{background:#286747;color:white}
-button.primary{background:#286747;color:white}
-button:focus,input:focus,textarea:focus{outline:2px solid #65a780}
-.session{border:1px solid #e3e9e5;border-radius:10px;padding:14px;margin:12px 0}
-.session h3{margin:0 0 10px}
-.exercise{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0ee}
+.card{
+ background:white;border-radius:14px;padding:18px;
+ margin-bottom:15px;box-shadow:0 2px 9px #0000000c
+}
+.progress{
+ height:12px;background:#e5ebe7;border-radius:20px;
+ overflow:hidden
+}
+.bar{
+ height:100%;width:0;background:#32865b;
+ transition:.2s
+}
+.weeks{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px
+}
+button{
+ border:0;border-radius:9px;padding:11px;
+ background:#e8eee9;color:#244b3b;
+ font-weight:bold;cursor:pointer
+}
+button.active,button.primary{background:#286747;color:white}
+button:disabled{opacity:.4}
+.session{
+ border:1px solid #e3e9e5;border-radius:10px;
+ padding:14px;margin:12px 0
+}
+.session h3{margin:0 0 5px}
+.exercise{
+ display:flex;justify-content:space-between;
+ gap:12px;padding:12px 0;border-bottom:1px solid #edf0ee
+}
 .exercise:last-child{border:0}
 .exercise label{flex:1}
-.exercise input{width:21px;height:21px;accent-color:#286747}
-small{color:#718078}
-textarea{width:100%;padding:10px;border:1px solid #d5ded8;border-radius:8px;min-height:65px;font:inherit}
+.exercise input,.session-check{
+ width:22px;height:22px;accent-color:#286747
+}
+small{color:#718078;line-height:1.5}
+textarea{
+ width:100%;padding:10px;border:1px solid #d5ded8;
+ border-radius:8px;min-height:75px;font:inherit
+}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-h2{font-size:20px}
-.stat{font-size:26px;font-weight:bold;color:#286747}
+.stat{font-size:28px;font-weight:bold;color:#286747}
+.date{color:#32865b;font-size:13px;font-weight:bold}
+.rest{background:#f2f6f3;padding:10px;border-radius:8px}
 footer{text-align:center;padding:25px;color:#718078;font-size:12px}
+@media(max-width:420px){
+ .weeks{grid-template-columns:repeat(4,1fr)}
+ header h1{font-size:23px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>Mijn Houding</h1>
 8 weken nek-, bovenrug- en houdingstraining
+<p id="startInfo">Start: 11 december 2026</p>
 </header>
+
 <main>
+
 <div class="card">
 <h2>Mijn voortgang</h2>
 <div class="stat" id="percent">0%</div>
-<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
 <p id="count">0 van 32 trainingen afgerond</p>
+<p id="remaining"><small>32 trainingen te gaan</small></p>
 </div>
 
 <div class="card">
-<h2>Kies je trainingsweek</h2>
+<h2>Mijn trainingsprogramma</h2>
+<p><small>Start 11 december 2026 – einde 4 februari 2027</small></p>
 <div class="weeks" id="weeks"></div>
 </div>
 
 <div class="card">
 <h2 id="weekTitle">Week 1</h2>
-<p id="weekInfo"><small>Vier trainingen per week</small></p>
+<p id="weekInfo"></p>
 <div id="sessions"></div>
 </div>
 
 <div class="card">
 <h2>Mijn weeknotities</h2>
-<textarea id="notes" placeholder="Hoe voelde mijn nek en bovenrug deze week?"></textarea>
+<textarea id="notes"
+placeholder="Hoe voelde mijn nek en bovenrug deze week?"></textarea>
 </div>
 
 <div class="card">
 <h2>Gegevens bewaren</h2>
 <div class="actions">
-<button class="primary" onclick="exportData()">Download back-up</button>
-<button onclick="document.getElementById('restore').click()">Back-up terugzetten</button>
+<button class="primary" onclick="exportData()">
+Download back-up
+</button>
+<button onclick="document.getElementById('restore').click()">
+Back-up terugzetten
+</button>
 <button onclick="window.print()">Afdrukken / PDF</button>
 <input hidden type="file" id="restore" accept=".json">
 </div>
-<p><small>Je voortgang wordt automatisch in deze browser opgeslagen. Maak af en toe een back-up.</small></p>
+<p><small>
+Je voortgang wordt automatisch opgeslagen in deze browser.
+Maak regelmatig een back-up.
+</small></p>
 </div>
+
 </main>
-<footer>Mijn Houding · Persoonlijk trainingsprogramma</footer>
+
+<footer>
+Mijn Houding · Persoonlijk trainingsprogramma · 2026–2027
+</footer>
 
 <script>
-const days=["Maandag A","Dinsdag B","Donderdag A","Zaterdag B"];
-const names=[
-["Chin tucks","Nekdruk achterwaarts","Roeien met elastiek"],
-["Band pull-aparts","Prone cobra","Thoracale extensie"]
+const START=new Date(2026,11,11);
+const days=[
+"Vrijdag – Training A",
+"Zaterdag – Training B",
+"Maandag – Training A",
+"Woensdag – Training B"
 ];
-const instructions=[
+
+const exercises=[
 [
-["Kin horizontaal naar achteren trekken. 5 seconden vasthouden.","2 × 8"],
-["Handen tegen achterhoofd. Voorzichtig achterwaarts drukken zonder beweging.","2 × 5 sec"],
-["Elastiek naar je toe trekken. Schouderbladen rustig samenbrengen.","2 × 12"]
+ {
+  name:"Chin tucks",
+  instruction:"Trek je kin horizontaal naar achteren. Maak een lichte dubbele kin en houd je hoofd recht.",
+  reps:["2 × 8","2 × 10","2 × 12","2 × 12","3 × 10","3 × 12","3 × 12","3 × 15"]
+ },
+ {
+  name:"Nekdruk achterwaarts",
+  instruction:"Plaats je handen tegen je achterhoofd. Duw voorzichtig naar achteren tegen je handen zonder dat je hoofd beweegt.",
+  reps:["2 × 5 sec","2 × 5 sec","2 × 6 sec","2 × 8 sec","3 × 6 sec","3 × 8 sec","3 × 8 sec","3 × 10 sec"]
+ },
+ {
+  name:"Roeien met elastiek",
+  instruction:"Trek je ellebogen naar achteren. Breng je schouderbladen rustig naar elkaar toe.",
+  reps:["2 × 12","2 × 12","3 × 12","3 × 15","3 × 15","3 × 15","3 × 15","3 × 15"]
+ }
 ],
 [
-["Elastiek horizontaal uit elkaar trekken.","2 × 10"],
-["Op je buik liggen. Borst en handen licht optillen.","2 × 8"],
-["Bovenrug voorzichtig strekken over een foamroller of stoelleuning.","2 × 8"]
-]];
-const plans=[
-[["2 × 8","2 × 5 sec","2 × 12"],["2 × 10","2 × 8","2 × 8"]],
-[["2 × 10","2 × 5 sec","2 × 12"],["2 × 12","2 × 10","2 × 10"]],
-[["2 × 12","2 × 6 sec","3 × 12"],["2 × 15","2 × 10","2 × 10"]],
-[["2 × 12","2 × 8 sec","3 × 15"],["3 × 12","2 × 12","2 × 10"]],
-[["3 × 10","3 × 6 sec","3 × 15"],["3 × 15","3 × 10","2 × 12"]],
-[["3 × 12","3 × 8 sec","3 × 15"],["3 × 15","3 × 12","2 × 12"]],
-[["3 × 12","3 × 8 sec","3 × 15"],["3 × 15","3 × 12","2 × 12"]],
-[["3 × 15","3 × 10 sec","3 × 15"],["3 × 15","3 × 15","2 × 12"]]
+ {
+  name:"Band pull-aparts",
+  instruction:"Houd het elastiek op borsthoogte en trek het horizontaal uit elkaar.",
+  reps:["2 × 10","2 × 12","2 × 15","3 × 12","3 × 15","3 × 15","3 × 15","3 × 15"]
+ },
+ {
+  name:"Prone cobra",
+  instruction:"Ga op je buik liggen. Til je borst en handen een klein stukje op. Houd je nek in het verlengde van je rug.",
+  reps:["2 × 8","2 × 10","2 × 10","2 × 12","3 × 10","3 × 12","3 × 12","3 × 15"]
+ },
+ {
+  name:"Thoracale extensie",
+  instruction:"Strek je bovenrug voorzichtig over een foamroller of de rugleuning van een stoel.",
+  reps:["2 × 8","2 × 10","2 × 10","2 × 10","2 × 12","2 × 12","2 × 12","2 × 12"]
+ }
+]
 ];
-let data=JSON.parse(localStorage.getItem("houding")||'{"done":{},"notes":{},"week":1}');
-let week=data.week||1;
-function save(){
-localStorage.setItem("houding",JSON.stringify(data));
-update();
-}
-function update(){
-let total=Object.values(data.done).filter(Boolean).length;
-document.getElementById("percent").textContent=Math.round(total/32*100)+"%";
-document.getElementById("bar").style.width=(total/32*100)+"%";
-document.getElementById("count").textContent=total+" van 32 trainingen afgerond";
-}
-function render(){
-document.getElementById("weeks").innerHTML=Array.from({length:8},(_,i)=>
-`<button class="${week===i+1?'active':''}" onclick="week=${i+1};render()">Week ${i+1}</button>`).join("");
-document.getElementById("weekTitle").textContent="Week "+week;
-document.getElementById("weekInfo").innerHTML="<small>4 trainingsmomenten · Rust op woensdag, vrijdag en zondag</small>";
-document.getElementById("notes").value=data.notes[week]||"";
-document.getElementById("sessions").innerHTML=days.map((day,d)=>{
-let type=d%2;
-let id=(week-1)*4+d;
-return `<div class="session">
-<h3>${day}</h3>
-<small>Training ${type===0?"A – Nek en stabiliteit":"B – Bovenrug en schouders"}</small>
-${names[type].map((n,j)=>{
-let key=id+"-"+j;
-return `<div class="exercise">
-<label><b>${n}</b><br><small>${instructions[type][j][0]}</small><br><small><b>${plans[week-1][type][j]}</b></small></label>
-<input type="checkbox" ${data.done[key]?"checked":""} onchange="data.done['${key}']=this.checked;save()">
-</div>`;
-}).join("")}
-<label><small>Training afgerond</small>
-<input type="checkbox" ${data.done["session"+id]?"checked":""} onchange="data.done['session${id}']=this.checked;save()">
-</label>
-</div>`;
-}).join("");
-document.getElementById("notes").oninput=e=>{
-data.notes[week]=e.target.value;
-localStorage.setItem("houding",JSON.stringify(data));
-};
-update();
-}
-function exportData(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="mijn-houding-backup.json";
-a.click();
-URL.revokeObjectURL(a.href);
-}
-document.getElementById("restore").onchange=async e=>{
+
+let data;
 try{
-let imported=JSON.parse(await e.target.files[0].text());
-if(!imported.done||!imported.notes)throw Error();
-data=imported;week=data.week||1;save();render();
-}catch(err){alert("Dit back-upbestand is niet geldig.");}
+ data=JSON.parse(localStorage.getItem("houding2026")||"null");
+}catch(e){data=null;}
+
+if(!data || !data.done || !data.notes){
+ data={done:{},notes:{}};
+}
+
+let week=1;
+
+function save(){
+ localStorage.setItem("houding2026",JSON.stringify(data));
+ update();
+}
+
+function dateFor(w,d){
+ const date=new Date(START);
+ date.setDate(date.getDate()+(w-1)*7+[0,1,3,5][d]);
+ return date;
+}
+
+function formatDate(date){
+ return date.toLocaleDateString("nl-NL",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ });
+}
+
+function update(){
+ const total=32;
+ const completed=Array.from({length:32},(_,i)=>
+  data.done["session"+i]===true
+ ).filter(Boolean).length;
+
+ document.getElementById("percent").textContent=
+  Math.round(completed/total*100)+"%";
+
+ document.getElementById("bar").style.width=
+  (completed/total*100)+"%";
+
+ document.getElementById("count").textContent=
+  completed+" van 32 trainingen afgerond";
+
+ document.getElementById("remaining").innerHTML=
+  "<small>"+(total-completed)+" trainingen te gaan</small>";
+}
+
+function render(){
+ document.getElementById("weeks").innerHTML=
+ Array.from({length:8},(_,i)=>{
+  let w=i+1;
+  let completed=[0,1,2,3].every(d=>
+   data.done["session"+(i*4+d)]===true
+  );
+  return `<button class="${week===w?'active':''}"
+   onclick="week=${w};render()">
+   ${completed?"✓ ":""}Week ${w}
+  </button>`;
+ }).join("");
+
+ const start=dateFor(week,0);
+ const end=new Date(start);
+ end.setDate(end.getDate()+6);
+
+ document.getElementById("weekTitle").textContent=
+  "Week "+week;
+
+ document.getElementById("weekInfo").innerHTML=
+  "<small>"+formatDate(start)+" t/m "+
+  formatDate(end)+"</small>";
+
+ document.getElementById("notes").value=
+  data.notes[week]||"";
+
+ document.getElementById("sessions").innerHTML=
+ days.map((day,d)=>{
+  const type=d%2;
+  const id=(week-1)*4+d;
+  const date=dateFor(week,d);
+  const items=exercises[type];
+
+  return `
+  <div class="session">
+   <h3>${day}</h3>
+   <div class="date">${formatDate(date)}</div>
+   <p><small>${type===0?
+    "Training A – Nek en stabiliteit":
+    "Training B – Bovenrug en schouders"}
+   </small></p>
+
+   ${items.map((ex,j)=>{
+    const key=id+"-"+j;
+    return `
+    <div class="exercise">
+     <label>
+      <b>${ex.name}</b><br>
+      <small>${ex.instruction}</small><br>
+      <small><b>${ex.reps[week-1]}</b></small>
+     </label>
+     <input type="checkbox"
+      ${data.done[key]?"checked":""}
+      aria-label="${ex.name} afgerond"
+      onchange="data.done['${key}']=this.checked;save()">
+    </div>`;
+   }).join("")}
+
+   <p>
+   <label>
+    <input class="session-check" type="checkbox"
+     ${data.done["session"+id]?"checked":""}
+     onchange="data.done['session${id}']=this.checked;save()">
+    <b>Training afgerond</b>
+   </label>
+   </p>
+  </div>`;
+ }).join("");
+
+ document.getElementById("notes").oninput=e=>{
+  data.notes[week]=e.target.value;
+  localStorage.setItem("houding2026",JSON.stringify(data));
+ };
+
+ update();
+}
+
+function exportData(){
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:"application/json"}
+ );
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="mijn-houding-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+
+document.getElementById("restore").onchange=async e=>{
+ try{
+  const file=e.target.files[0];
+  if(!file)return;
+  const imported=JSON.parse(await file.text());
+  if(!imported.done || !imported.notes)
+   throw Error("Ongeldig bestand");
+  data=imported;
+  save();
+  render();
+  alert("Je back-up is teruggezet.");
+ }catch(err){
+  alert("Dit back-upbestand is niet geldig.");
+ }
 };
+
 render();
 </script>
 </body>
